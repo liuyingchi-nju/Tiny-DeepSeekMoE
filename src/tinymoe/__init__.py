@@ -1,7 +1,7 @@
 """Tiny-DeepSeekMoE source package.
 
 Status: interface scaffold only. The computational components are intentionally
-unimplemented; see ``src/OWNERSHIP.md`` for the three parallel workstreams.
+unimplemented; see ``docs/代码分工.md`` for the three workstreams.
 """
 
 __version__ = "0.0.0"
