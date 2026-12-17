@@ -1,0 +1,16 @@
+run_id,run_group,config_path,seed,planned_tokens,status,purpose
+dense_s1337,dense,configs/groups/dense.yaml,1337,39993344,planned,Dense active-compute reference
+dense_s2025,dense,configs/groups/dense.yaml,2025,39993344,planned,Dense active-compute reference
+dense_s2026,dense,configs/groups/dense.yaml,2026,39993344,planned,Dense active-compute reference
+standard_s1337,standard_moe,configs/groups/standard_moe.yaml,1337,39993344,planned,Coarse Top-2 reference
+standard_s2025,standard_moe,configs/groups/standard_moe.yaml,2025,39993344,planned,Coarse Top-2 reference
+standard_s2026,standard_moe,configs/groups/standard_moe.yaml,2026,39993344,planned,Coarse Top-2 reference
+fine_s1337,fine_grained_only,configs/groups/fine_grained_only.yaml,1337,39993344,planned,Fine-grained ablation
+fine_s2025,fine_grained_only,configs/groups/fine_grained_only.yaml,2025,39993344,planned,Fine-grained ablation
+fine_s2026,fine_grained_only,configs/groups/fine_grained_only.yaml,2026,39993344,planned,Fine-grained ablation
+full_s1337,deepseekmoe_full,configs/groups/deepseekmoe_full.yaml,1337,39993344,planned,Complete tiny architecture
+full_s2025,deepseekmoe_full,configs/groups/deepseekmoe_full.yaml,2025,39993344,planned,Complete tiny architecture
+full_s2026,deepseekmoe_full,configs/groups/deepseekmoe_full.yaml,2026,39993344,planned,Complete tiny architecture
+nobalance_s1337,deepseekmoe_no_balance,configs/groups/deepseekmoe_no_balance.yaml,1337,39993344,planned,Balance-loss ablation
+nobalance_s2025,deepseekmoe_no_balance,configs/groups/deepseekmoe_no_balance.yaml,2025,39993344,planned,Balance-loss ablation
+nobalance_s2026,deepseekmoe_no_balance,configs/groups/deepseekmoe_no_balance.yaml,2026,39993344,planned,Balance-loss ablation

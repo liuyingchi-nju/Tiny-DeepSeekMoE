@@ -1,0 +1,19 @@
+# Python 3.10+ is supported; the project executes with Python 3.11 in development.
+# These ranges define the direct dependencies. Exact versions and the matching
+# PyTorch/CUDA wheels must be locked after validation on the formal-run hardware.
+
+# Models, tensors, packed data and local training
+torch>=2.1.0,<3.0.0
+numpy>=1.24.0,<3.0.0
+
+# TinyStories preparation and GPT-2 BPE tokenization
+tiktoken>=0.6.0,<1.0.0
+datasets>=2.18.0,<5.0.0
+
+# Typed experiment configuration
+PyYAML>=6.0.1,<7.0.0
+
+# Training progress, reporting figures and automated tests
+tqdm>=4.66.0,<5.0.0
+matplotlib>=3.8.0,<4.0.0
+pytest>=8.0.0,<10.0.0

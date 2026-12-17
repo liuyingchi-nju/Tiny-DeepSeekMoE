@@ -1,0 +1,17 @@
+schema_version: 0.1
+status: planned_not_implemented
+run_group: dense
+display_name: Dense SwiGLU Baseline
+ffn:
+  kind: dense_swiglu
+  expert_width: 1024
+  shared_experts: 0
+  routed_experts: 0
+  activated_shared_experts: 0
+  routed_top_k: 0
+  total_ffn_width: 1024
+  activated_ffn_width: 1024
+  balance_alpha: 0.0
+  balance_loss_enabled: false
+notes:
+  - "Controls active FFN width, not total parameter count against MoE groups."

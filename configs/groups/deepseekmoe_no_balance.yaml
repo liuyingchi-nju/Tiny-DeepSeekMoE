@@ -1,0 +1,20 @@
+schema_version: 0.1
+status: planned_not_implemented
+run_group: deepseekmoe_no_balance
+display_name: DeepSeekMoE Full without Balance Loss
+ffn:
+  kind: shared_and_routed_moe
+  expert_width: 256
+  shared_experts: 1
+  routed_experts: 15
+  activated_shared_experts: 1
+  routed_top_k: 3
+  total_ffn_width: 4096
+  activated_ffn_width: 1024
+  balance_alpha: 0.0
+  balance_loss_enabled: false
+  shared_expert_weighted: false
+  shared_expert_in_router_softmax: false
+  device_level_balance_loss: false
+notes:
+  - "Diagnostic ablation for routing collapse; routing statistics are still logged."

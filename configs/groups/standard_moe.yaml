@@ -1,0 +1,17 @@
+schema_version: 0.1
+status: planned_not_implemented
+run_group: standard_moe
+display_name: Standard Top-2 MoE
+ffn:
+  kind: routed_moe
+  expert_width: 512
+  shared_experts: 0
+  routed_experts: 8
+  activated_shared_experts: 0
+  routed_top_k: 2
+  total_ffn_width: 4096
+  activated_ffn_width: 1024
+  balance_alpha: 0.01
+  balance_loss_enabled: true
+notes:
+  - "GShard-style comparison inside this tiny matrix, not a paper-scale GShard reproduction."

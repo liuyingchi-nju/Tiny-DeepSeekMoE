@@ -1,0 +1,84 @@
+schema_version: 0.1
+status: planned_not_implemented
+project: Tiny-DeepSeekMoE
+scope: component_reproduction_and_small_scale_study
+paper: "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models"
+
+model:
+  architecture: decoder_only_transformer
+  num_layers: 6
+  d_model: 384
+  num_attention_heads: 6
+  head_dim: 64
+  attention: causal_multi_head_self_attention
+  position_encoding: rope
+  normalization: pre_rmsnorm
+  ffn_activation: swiglu
+  ffn_bias: false
+  tie_input_output_embeddings: true
+  dropout: 0.0
+  context_length: 256
+  vocabulary_size: 50257
+  tokenizer: gpt2_bpe_via_tiktoken
+  vocab_size_fits_uint16: true
+
+data:
+  dataset: roneneldan/TinyStories
+  train_split: train
+  validation_source_split: validation
+  document_separator: eos_50256
+  train_tokens: 40000000
+  validation_dev_tokens: 1000000
+  validation_test_tokens: 1000000
+  packed_stream: true
+  storage_dtype: uint16
+  train_binary_excluded_from_git: true
+
+training:
+  status: planned
+  seeds: [1337, 2025, 2026]
+  micro_batch_size: 8
+  gradient_accumulation_steps: 4
+  tokens_per_step: 8192
+  planned_steps: 4882
+  planned_tokens_consumed: 39993344
+  one_pass_over_train_stream: true
+  optimizer: adamw
+  betas: [0.9, 0.95]
+  weight_decay: 0.1
+  gradient_clip_norm: 1.0
+  precision: fp16_amp_with_grad_scaler
+  router_and_aux_compute_dtype: fp32
+  learning_rate_candidates: [0.0003, 0.0006, 0.001]
+  selected_learning_rate: null
+  selection_status: pending_pilot
+  warmup_steps: 100
+  lr_schedule_after_warmup: cosine
+  minimum_lr_ratio: 0.1
+  auxiliary_loss_aggregation: arithmetic_mean_over_moe_layers
+  balance_alpha_default: 0.01
+  equal_token_budget_required: true
+  early_stopping_for_primary_results: false
+
+checkpointing:
+  latest_every_steps: 500
+  overwrite_latest: true
+  keep_best_by_validation_dev_loss: true
+  primary_final_checkpoint: fixed_budget_final
+
+evaluation:
+  pilot_monitor_tokens: 262144
+  pilot_monitor_interval_steps: 500
+  final_splits: [validation_dev, validation_test]
+  final_reporting: mean_and_sample_std_over_three_seeds
+  report_per_seed_values: true
+  report_negative_or_inconclusive_results: true
+
+environment:
+  status: to_be_pinned_before_formal_runs
+  primary_device: local_rtx_4060_laptop_8gb
+  backup_device: colab_t4_16gb_optional
+  expected_python: "3.11"
+  expected_precision_on_t4: fp16
+  observed_local_torch_at_design_time: 2.0.0+cu118
+  note: "Observed version does not satisfy the early proposal; pin and verify a compatible version before implementation."

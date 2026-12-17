@@ -1,0 +1,32 @@
+# Packaging scaffold; dependency versions are fixed only after environment validation.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiny-deepseekmoe"
+version = "0.0.0"
+description = "Interface scaffold for a small-scale DeepSeekMoE reproduction study"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.1.0,<3.0.0",
+  "numpy>=1.24.0,<3.0.0",
+  "tiktoken>=0.6.0,<1.0.0",
+  "datasets>=2.18.0,<5.0.0",
+  "PyYAML>=6.0.1,<7.0.0",
+  "tqdm>=4.66.0,<5.0.0",
+  "matplotlib>=3.8.0,<4.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0,<10.0.0"]
+
+[project.scripts]
+tinymoe = "tinymoe.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,17 @@
+schema_version: 0.1
+status: planned_not_implemented
+run_group: fine_grained_only
+display_name: Fine-grained Experts Only
+ffn:
+  kind: routed_moe
+  expert_width: 256
+  shared_experts: 0
+  routed_experts: 16
+  activated_shared_experts: 0
+  routed_top_k: 4
+  total_ffn_width: 4096
+  activated_ffn_width: 1024
+  balance_alpha: 0.01
+  balance_loss_enabled: true
+notes:
+  - "Tests fine-grained segmentation without shared expert isolation."

@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "template_status": "unfilled_template",
+  "run": {
+    "run_id": null,
+    "status": "planned",
+    "run_group": null,
+    "purpose": null,
+    "seed": null
+  },
+  "configuration": {
+    "config_path": null,
+    "config_sha256": null,
+    "decision_log_entry": null
+  },
+  "code": {
+    "git_commit": null,
+    "dirty_worktree": null,
+    "entrypoint": null
+  },
+  "environment": {
+    "started_at_utc": null,
+    "hostname": null,
+    "os": null,
+    "python": null,
+    "torch": null,
+    "cuda_runtime": null,
+    "gpu_name": null,
+    "gpu_vram_mib": null,
+    "nvidia_driver": null,
+    "dependency_lock_sha256": null
+  },
+  "data": {
+    "dataset_version": null,
+    "tokenizer_version": null,
+    "train_bin_sha256": null,
+    "validation_dev_sha256": null,
+    "validation_test_sha256": null,
+    "planned_tokens": null,
+    "consumed_tokens": null
+  },
+  "training": {
+    "started_at_utc": null,
+    "finished_at_utc": null,
+    "planned_steps": null,
+    "completed_steps": null,
+    "learning_rate_peak": null,
+    "precision": null,
+    "gradient_accumulation_steps": null,
+    "micro_batch_size": null,
+    "overflow_skipped_steps": null,
+    "wall_time_seconds": null,
+    "tokens_per_second": null,
+    "peak_allocated_vram_mib": null,
+    "peak_reserved_vram_mib": null
+  },
+  "artifacts": {
+    "training_metrics_csv": null,
+    "routing_metrics_csv": null,
+    "main_result_row": null,
+    "redundancy_probe_csv": null,
+    "final_checkpoint": null,
+    "best_dev_checkpoint": null,
+    "log_path": null,
+    "stdout_sha256": null
+  },
+  "outcome": {
+    "completed_as_planned": null,
+    "failure_stage": null,
+    "failure_reason": null,
+    "rerun_of": null
+  },
+  "notes": ""
+}

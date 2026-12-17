@@ -1,0 +1,1 @@
+pilot_id,purpose,run_group,seed,steps,learning_rate,micro_batch_size,gradient_accumulation_steps,tokens_per_step,status,train_loss_start,train_loss_end,val_dev_nll,tokens_per_second,peak_allocated_vram_mib,overflow_skipped_steps,selected,notes
