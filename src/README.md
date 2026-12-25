@@ -55,7 +55,7 @@ src/tinymoe/
 - `contracts.py` 是三方唯一共享的 Python 接口。并行阶段不得擅自改变字段含义、形状或默认值。
 - 角色 B 只负责模型运行时，不处理原始语料；角色 C 从数据流到最终图表拥有完整的评测输入链路。
 - `assembly.py`、`cli/main.py`、`cli/smoke_test.py` 和 `cli/verify_run.py` 是集成文件，三方独立开发通过后才进入实现。
-- `tests/` 已按同一所有权拆分，但测试函数体仍是 TODO；目前不能声称任何测试已经实现或通过。
+- `tests/data/` 与 `tests/analysis/` 已编写可执行测试，但生产代码仍是 TODO，因此当前全部失败；其余测试仍为声明，尚无通过测试。
 
 ## 当前边界
 

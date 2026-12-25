@@ -27,7 +27,7 @@
 | `templates/` | 运行清单、结果、路由统计和实验日志模板 |
 | `src/README.md` | 源码接口骨架、包结构、设计语义与实现边界 |
 | `src/tinymoe/` | 含核心、运行时、数据、分析、组装和 CLI 的完整文件地图；尚无计算实现 |
-| `tests/`、`tests/README.md` | 按模块和集成层建立的测试声明；测试体均为 TODO，尚不可当作已通过的测试 |
+| `tests/`、`tests/README.md` | C 负责的数据与分析测试已编写；其余测试仍为声明，当前尚无通过测试 |
 | `requirements.txt` | 模型、数据、配置、报告和测试所需的直接依赖范围 |
 | `pyproject.toml` | 包发现、依赖、开发工具、测试路径及未来 `tinymoe` 命令入口；与 requirements 保持一致 |
 | `results/README.md` | 记录当前尚无实验结果 |
