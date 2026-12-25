@@ -1,6 +1,6 @@
 # 测试目录
 
-现已建立 `tests/core/`、`tests/runtime/`、`tests/data/`、`tests/analysis/` 与 `tests/integration/` 的测试文件声明，但每个测试体都只抛出 `NotImplementedError`，当前没有有效断言、没有通过的测试，也不能运行后宣称质量已验证。后续由对应负责人补全；进入 Pilot 前至少实现并运行以下测试类别，每个测试应有明确断言，而不只检查程序不报错。
+`tests/data/` 与 `tests/analysis/` 的 13 条测试已由 C 编写并全部通过。`tests/core/`、`tests/runtime/` 与 `tests/integration/` 仍是未实现声明，由对应负责人补全。进入 Pilot 前至少实现并运行以下测试类别，每个测试应有明确断言，而不只检查程序不报错。
 
 ## 配置与参数
 

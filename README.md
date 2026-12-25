@@ -1,6 +1,6 @@
 # Tiny-DeepSeekMoE 实验框架
 
-> 当前状态：`FULL_CODE_SCAFFOLD_ONLY`。已建立实验设计、记录框架、完整代码地图、命令入口和对应测试声明；所有计算主体仍是 `TODO`／`NotImplementedError`，没有模型、路由、数据、训练或评测的具体实现，也没有产生实验结果。
+> 当前状态：`C_CORE_IMPLEMENTED_COMMANDS_PENDING`。C 负责的数据处理与分析模块及独立命令已实现，13 条对应测试通过；A、B 的模型与训练核心、集成组装及依赖模型的命令入口仍为 `TODO`，尚无正式实验结果。
 
 本项目用于完成《2026 大模型技术基础》课程大作业中的组件级复现。研究对象是 DeepSeekMoE 的核心计算机制，而不是论文的 2B/16B 规模训练或性能排名。
 
@@ -27,7 +27,7 @@
 | `templates/` | 运行清单、结果、路由统计和实验日志模板 |
 | `src/README.md` | 源码接口骨架、包结构、设计语义与实现边界 |
 | `src/tinymoe/` | 含核心、运行时、数据、分析、组装和 CLI 的完整文件地图；尚无计算实现 |
-| `tests/`、`tests/README.md` | 按模块和集成层建立的测试声明；测试体均为 TODO，尚不可当作已通过的测试 |
+| `tests/`、`tests/README.md` | C 负责的 13 条数据与分析测试通过；其余测试仍为声明 |
 | `requirements.txt` | 模型、数据、配置、报告和测试所需的直接依赖范围 |
 | `pyproject.toml` | 包发现、依赖、开发工具、测试路径及未来 `tinymoe` 命令入口；与 requirements 保持一致 |
 | `results/README.md` | 记录当前尚无实验结果 |

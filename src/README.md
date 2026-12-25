@@ -1,6 +1,6 @@
 # 源码接口骨架
 
-此目录提供**完整复现生命周期所需的代码文件地图**：组件、配置类型、函数签名、命令入口和协作边界已经给出，但主体均为 `NotImplementedError` 和 `TODO`。当前仍没有模型实现、训练实现、评测实现或可运行实验。
+此目录提供完整复现代码地图。C 负责的数据流、Tokenizer、语言模型指标、路由统计、屏蔽探针、结果汇总绘图以及 `prepare_data`、`report` 入口已实现；A、B 的模型与训练核心、组装和依赖模型的命令仍为 `NotImplementedError` 和 `TODO`。
 
 ## 包结构
 
@@ -55,8 +55,8 @@ src/tinymoe/
 - `contracts.py` 是三方唯一共享的 Python 接口。并行阶段不得擅自改变字段含义、形状或默认值。
 - 角色 B 只负责模型运行时，不处理原始语料；角色 C 从数据流到最终图表拥有完整的评测输入链路。
 - `assembly.py`、`cli/main.py`、`cli/smoke_test.py` 和 `cli/verify_run.py` 是集成文件，三方独立开发通过后才进入实现。
-- `tests/` 已按同一所有权拆分，但测试函数体仍是 TODO；目前不能声称任何测试已经实现或通过。
+- `tests/data/` 与 `tests/analysis/` 的 13 条测试已全部通过；其余测试仍为声明。
 
 ## 当前边界
 
-所有 `TODO(X-...)` 和 `raise NotImplementedError` 都是未来实现任务，不表示已有部分实现。`requirements.txt` 与 `pyproject.toml` 已声明直接依赖范围，但精确版本和匹配的 PyTorch/CUDA 轮子仍须在正式环境验证后锁定。当前没有可训练命令，也没有可以填入结果目录的指标。实现开始后仍须服从 `docs/` 中的方法、数据、评测和结论边界。
+剩余 `TODO(A-...)`、`TODO(B-...)`、`TODO(INT-...)` 和依赖它们的命令仍是未来实现任务。`requirements.txt` 与 `pyproject.toml` 已声明直接依赖范围，但精确版本和匹配的 PyTorch/CUDA 轮子仍须在正式环境验证后锁定。当前没有可训练命令，也没有可以填入结果目录的正式指标。实现须继续服从 `docs/` 中的方法、数据、评测和结论边界。
