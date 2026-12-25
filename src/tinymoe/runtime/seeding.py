@@ -1,15 +1,22 @@
-"""Deterministic seed-control interfaces."""
+"""Repeatable RNG streams. CUDA scatter reductions can still vary by backend."""
 
-from __future__ import annotations
+import random
+
+import numpy as np
+import torch
 
 
 def set_global_seeds(seed: int) -> None:
-    """Seed Python, NumPy and PyTorch and record any determinism limitations."""
-    # TODO(B-SEED): set library seeds and document backend-specific settings.
-    raise NotImplementedError("TODO(B-SEED): implement set_global_seeds")
+    random.seed(seed)
+    np.random.seed(seed % 2**32)
+    torch.manual_seed(seed)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
 
 
 def seed_data_worker(worker_id: int) -> None:
-    """Derive a worker seed from the configured run seed."""
-    # TODO(B-SEED): implement deterministic worker seeding if multiprocessing is used.
-    raise NotImplementedError("TODO(B-SEED): implement seed_data_worker")
+    # DataLoader already includes the worker ID in each worker's torch seed.
+    info = torch.utils.data.get_worker_info()
+    seed = info.seed if info is not None else torch.initial_seed() + worker_id
+    random.seed(seed)
+    np.random.seed(seed % 2**32)
