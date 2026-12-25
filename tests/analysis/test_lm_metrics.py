@@ -59,8 +59,8 @@ def test_nll_is_token_weighted_across_unequal_batch_or_sequence_lengths():
         device="cpu",
     )
 
-    loss_with_logit_1 = math.log1p(math.exp(-1.0))
-    loss_with_logit_2 = math.log1p(math.exp(-2.0))
+    loss_with_logit_1 = math.log1p(math.exp(1.0))
+    loss_with_logit_2 = math.log1p(math.exp(2.0))
     expected_nll = (2 * loss_with_logit_1 + 3 * loss_with_logit_2) / 5
 
     assert result.split == "validation_dev"

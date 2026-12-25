@@ -4,25 +4,48 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
+import tiktoken
+
 
 class Gpt2Tokenizer:
     """Thin project-owned interface around the pinned GPT-2 BPE tokenizer."""
 
+    encoding_name = "gpt2"
+    vocabulary_size = 50257
+    eos_token_id = 50256
+
     def __init__(self) -> None:
-        # TODO(C-TOKENIZER): load/pin the tokenizer and record its version metadata.
-        raise NotImplementedError("TODO(C-TOKENIZER): implement Gpt2Tokenizer")
+        self._encoding = tiktoken.get_encoding(self.encoding_name)
+        if self._encoding.n_vocab != self.vocabulary_size:
+            raise RuntimeError(
+                "Unexpected GPT-2 vocabulary size: "
+                f"{self._encoding.n_vocab} != {self.vocabulary_size}"
+            )
 
     def encode_document(self, text: str) -> list[int]:
         """Encode ordinary story text without implicit special tokens."""
-        # TODO(C-TOKENIZER): encode exactly one document.
-        raise NotImplementedError("TODO(C-TOKENIZER): implement encode_document")
+        if not isinstance(text, str):
+            raise TypeError("text must be a string")
+        return list(self._encoding.encode_ordinary(text))
 
     def encode_documents(self, documents: Iterable[str]) -> Iterable[int]:
         """Yield document tokens separated by EOS 50256 up to the caller's budget."""
-        # TODO(C-TOKENIZER): preserve document boundaries with the explicit EOS.
-        raise NotImplementedError("TODO(C-TOKENIZER): implement encode_documents")
+        iterator = iter(documents)
+        try:
+            document = next(iterator)
+        except StopIteration:
+            return
+
+        while True:
+            yield from self.encode_document(document)
+            try:
+                document = next(iterator)
+            except StopIteration:
+                return
+            # Look ahead before emitting EOS so streams contain separators, not
+            # a trailing empty document.
+            yield self.eos_token_id
 
     def decode(self, token_ids: Iterable[int]) -> str:
         """Decode tokens for qualitative inspection only."""
-        # TODO(C-TOKENIZER): decode ids without adding unrecorded special tokens.
-        raise NotImplementedError("TODO(C-TOKENIZER): implement decode")
+        return self._encoding.decode(list(token_ids))

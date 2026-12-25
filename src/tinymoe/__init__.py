@@ -1,8 +1,8 @@
 """Tiny-DeepSeekMoE source package.
 
-Status: interface scaffold only. The computational components are intentionally
-unimplemented; see ``docs/代码分工.md`` for the three workstreams.
+The C-owned data and analysis modules are implemented. Core MoE, runtime and
+integration components remain workstream TODOs; see ``docs/代码分工.md``.
 """
 
 __version__ = "0.0.0"
-__status__ = "interface_scaffold_not_implemented"
+__status__ = "c_data_and_analysis_implemented_other_parts_pending"

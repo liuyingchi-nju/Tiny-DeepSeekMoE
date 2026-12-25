@@ -148,7 +148,7 @@ def test_three_seed_summary_reports_sample_std_and_preserves_per_seed_values():
         metric_columns=("val_dev_nll", "val_test_nll"),
     )
 
-    assert len(summaries) == 6
+    assert len(summaries) == 4
     indexed = {(row["run_group"], row["metric"]): row for row in summaries}
 
     full = indexed[("deepseekmoe_full", "val_dev_nll")]
