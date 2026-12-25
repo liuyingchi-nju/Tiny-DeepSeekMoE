@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
 from tinymoe.analysis.postprocess import (
+    aggregate_seed_results,
     plot_masking_probe,
     plot_routing_health,
     plot_training_curves,
@@ -41,6 +43,34 @@ def main(argv: Sequence[str] | None = None) -> int:
         probe_rows=probe_rows,
         output_dir=args.output_dir,
     )
+    summaries = aggregate_seed_results(
+        main_rows,
+        metric_columns=("val_dev_nll", "val_dev_ppl", "val_test_nll", "val_test_ppl"),
+    )
+    summary_path = args.output_dir / "seed_summary.csv"
+    with summary_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=(
+                "run_group",
+                "metric",
+                "valid_count",
+                "expected_count",
+                "mean",
+                "sample_std",
+                "per_seed_values_json",
+                "missing_seeds_json",
+            ),
+        )
+        writer.writeheader()
+        for summary in summaries:
+            writer.writerow(
+                {
+                    **{k: v for k, v in summary.items() if k not in ("per_seed_values", "missing_seeds")},
+                    "per_seed_values_json": json.dumps(summary["per_seed_values"], sort_keys=True),
+                    "missing_seeds_json": json.dumps(summary["missing_seeds"]),
+                }
+            )
     plot_routing_health(
         routing_rows=routing_rows,
         output_path=args.output_dir / "routing_health.png",
@@ -54,7 +84,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             training_metric_rows=_read_csv(args.training_metrics),
             output_path=args.output_dir / "validation_curves.png",
         )
-    print(f"Wrote result tables and figures to {args.output_dir}")
+    print(f"Wrote result tables, seed summary and figures to {args.output_dir}")
     return 0
 
 

@@ -6,6 +6,7 @@ import csv
 import json
 import math
 import random
+from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
@@ -114,7 +115,12 @@ class Trainer:
         layers = None
         counts = []
         for inputs, targets in zip(x.split(t.micro_batch_size), y.split(t.micro_batch_size)):
-            with torch.autocast(self.device.type, dtype=torch.float16, enabled=self.amp):
+            amp_context = (
+                torch.autocast("cuda", dtype=torch.float16)
+                if self.amp
+                else nullcontext()
+            )
+            with amp_context:
                 result = self.model(inputs.to(self.device))
                 ce = _loss(result.logits, targets.to(self.device))
                 aux = torch.stack(result.auxiliary_losses).float() if result.auxiliary_losses else None
@@ -180,7 +186,12 @@ class Trainer:
                 x, y = default_collate(
                     [data[i] for i in range(start, min(start + t.micro_batch_size, end))]
                 )
-                with torch.autocast(self.device.type, dtype=torch.float16, enabled=self.amp):
+                amp_context = (
+                    torch.autocast("cuda", dtype=torch.float16)
+                    if self.amp
+                    else nullcontext()
+                )
+                with amp_context:
                     ce = _loss(self.model(x.to(self.device)).logits, y.to(self.device))
                 total += ce.item() * y.numel()
         finally:

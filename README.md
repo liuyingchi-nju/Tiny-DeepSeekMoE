@@ -1,6 +1,6 @@
 # Tiny-DeepSeekMoE 实验框架
 
-> 当前状态：`C_CORE_IMPLEMENTED_COMMANDS_PENDING`。C 负责的数据处理与分析模块及独立命令已实现，13 条对应测试通过；A、B 的模型与训练核心、集成组装及依赖模型的命令入口仍为 `TODO`，尚无正式实验结果。
+> 当前状态：`PILOT_COMPLETED_FORMAL_PENDING`。锁定环境 64 项测试与 CUDA 冒烟通过，数据流已生成；六次 Pilot 均无溢出并选定峰值学习率 `1e-3`。尚未运行正式训练，正式测试集未用于选择。
 
 本项目用于完成《2026 大模型技术基础》课程大作业中的组件级复现。研究对象是 DeepSeekMoE 的核心计算机制，而不是论文的 2B/16B 规模训练或性能排名。
 
@@ -26,27 +26,27 @@
 | `configs/experiment_matrix.csv` | 预先登记的正式运行矩阵 |
 | `templates/` | 运行清单、结果、路由统计和实验日志模板 |
 | `src/README.md` | 源码接口骨架、包结构、设计语义与实现边界 |
-| `src/tinymoe/` | 含核心、运行时、数据、分析、组装和 CLI 的完整文件地图；尚无计算实现 |
-| `tests/`、`tests/README.md` | C 负责的 13 条数据与分析测试通过；其余测试仍为声明 |
+| `src/tinymoe/` | 已实现核心 MoE、Transformer 运行时、数据、训练、分析、组装和 CLI |
+| `tests/`、`tests/README.md` | 核心、运行时、数据、分析与集成测试；锁定环境 64 项全部通过 |
 | `requirements.txt` | 模型、数据、配置、报告和测试所需的直接依赖范围 |
 | `pyproject.toml` | 包发现、依赖、开发工具、测试路径及未来 `tinymoe` 命令入口；与 requirements 保持一致 |
-| `results/README.md` | 记录当前尚无实验结果 |
+| `results/README.md` | 记录 Pilot 学习率选择摘要；正式结果尚未产生 |
 
 ## 明确不包含的内容
 
-- 当前已有生产与测试的 `.py` 声明文件，但所有函数体均未实现，没有可执行训练或评测程序。
-- 当前没有下载数据、训练模型或生成指标。
+- 当前默认 Python 环境不满足 `requirements.txt`，正式实验前需在独立环境重跑并锁定版本。
+- 当前没有下载 TinyStories、运行 Pilot、训练模型或生成正式指标。
 - 当前已初始化本地 Git 仓库，但尚未配置公开远端，也没有最终 README 实验结果。
 - 当前配置是待实现的协议，不是可以直接交给框架运行的代码配置。
 
 ## 下一步的顺序
 
-1. 小组确认研究范围、五组配置和评测协议。
-2. 按 `docs/代码分工.md` 确认三名成员的实现代码和测试代码责任。
-3. 按各自分工启动独立实现与单元测试。
-4. 通过单层正确性检查与小批过拟合后，才运行 Pilot。
-5. Pilot 结果写入 `docs/decision_log.md`，冻结学习率等待定参数。
-6. 按 `configs/experiment_matrix.csv` 执行正式运行，并用 `templates/` 记录结果。
+1. 在 D 盘建立 Python 3.11 环境并安装 `requirements.txt`。
+2. 生成并校验 TinyStories token 流，保存环境快照与版本哈希。
+3. 运行 `tinymoe smoke-test` 和全量 pytest。
+4. 选择学习率，将 Pilot 结果写入 `docs/decision_log.md` 并更新 `configs/common.yaml`。
+5. 计算资源允许时按 `configs/experiment_matrix.csv` 补齐正式运行、评测与探针。
+6. 根据真实结果更新 README；不得把未运行配置写成实验结果。
 
 ## 文档层级
 

@@ -1,5 +1,5 @@
 schema_version: 0.1
-status: planned_not_implemented
+status: pilot_completed_formal_pending
 project: Tiny-DeepSeekMoE
 scope: component_reproduction_and_small_scale_study
 paper: "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models"
@@ -35,7 +35,7 @@ data:
   train_binary_excluded_from_git: true
 
 training:
-  status: planned
+  status: learning_rate_selected_by_pilot
   seeds: [1337, 2025, 2026]
   micro_batch_size: 8
   gradient_accumulation_steps: 4
@@ -50,8 +50,8 @@ training:
   precision: fp16_amp_with_grad_scaler
   router_and_aux_compute_dtype: fp32
   learning_rate_candidates: [0.0003, 0.0006, 0.001]
-  selected_learning_rate: null
-  selection_status: pending_pilot
+  selected_learning_rate: 0.001
+  selection_status: selected_by_pilot
   warmup_steps: 100
   lr_schedule_after_warmup: cosine
   minimum_lr_ratio: 0.1

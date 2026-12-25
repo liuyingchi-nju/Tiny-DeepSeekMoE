@@ -12,7 +12,7 @@
 
 ## 命令与交接
 
-`benchmark` 和 `train` 依赖 A 的 `assembly.build_model` 与 C 的 `PackedTokenDataset`。可先用各命令的 `--help` 检查参数。
+`benchmark` 和 `train` 通过 `assembly.build_model` 使用真实核心组件与骨干。可先用各命令的 `--help` 检查参数。
 
 ```powershell
 python -m tinymoe benchmark --group configs/groups/dense.yaml --train-bin data/train.bin --dev-bin data/validation_dev.bin --learning-rate 0.0003 --warmup-steps 10 --steps 100 --device cuda
