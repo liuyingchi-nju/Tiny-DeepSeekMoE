@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import torch.nn.functional as F
 from torch import Tensor, nn
 
 
@@ -14,9 +15,30 @@ class SwiGLUExpert(nn.Module):
 
     def __init__(self, d_model: int, expert_width: int) -> None:
         super().__init__()
-        # TODO(A-EXPERT): define projections and initialize parameters.
-        raise NotImplementedError("TODO(A-EXPERT): implement SwiGLUExpert")
+        if d_model <= 0:
+            raise ValueError(f"d_model must be positive, got {d_model}")
+        if expert_width <= 0:
+            raise ValueError(f"expert_width must be positive, got {expert_width}")
+
+        self.d_model = d_model
+        self.expert_width = expert_width
+
+        # Per docs/01_method_specification.md, all linear projections use bias=False.
+        self.gate_proj = nn.Linear(d_model, expert_width, bias=False)
+        self.up_proj = nn.Linear(d_model, expert_width, bias=False)
+        self.down_proj = nn.Linear(expert_width, d_model, bias=False)
+
+        self._init_weights()
+
+    def _init_weights(self) -> None:
+        for proj in (self.gate_proj, self.up_proj, self.down_proj):
+            nn.init.normal_(proj.weight, mean=0.0, std=0.02)
 
     def forward(self, hidden_states: Tensor) -> Tensor:
-        # TODO(A-EXPERT): implement the SwiGLU transformation.
-        raise NotImplementedError("TODO(A-EXPERT): implement SwiGLUExpert.forward")
+        if hidden_states.ndim < 1 or hidden_states.shape[-1] != self.d_model:
+            raise ValueError(
+                f"Expected hidden_states with last dimension {self.d_model}, "
+                f"got shape {tuple(hidden_states.shape)}"
+            )
+        gated = F.silu(self.gate_proj(hidden_states)) * self.up_proj(hidden_states)
+        return self.down_proj(gated)
