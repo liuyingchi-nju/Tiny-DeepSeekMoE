@@ -1,6 +1,6 @@
 # Tiny-DeepSeekMoE 实验框架
 
-> 当前状态：`PILOT_COMPLETED_FORMAL_PENDING`。锁定环境 64 项测试与 CUDA 冒烟通过，数据流已生成；六次 Pilot 均无溢出并选定峰值学习率 `1e-3`。尚未运行正式训练，正式测试集未用于选择。
+> 当前状态：`FORMAL_EXPERIMENTS_COMPLETED_DOCS_PENDING`。锁定环境 64 项测试与 CUDA 冒烟通过；五组三颗种子共 15 次正式训练、评测、路由统计和探针均已完成并通过运行核验。最终文档与结果解释待撰写。
 
 本项目用于完成《2026 大模型技术基础》课程大作业中的组件级复现。研究对象是 DeepSeekMoE 的核心计算机制，而不是论文的 2B/16B 规模训练或性能排名。
 
@@ -16,6 +16,7 @@
 | `docs/01_method_specification.md` | 冻结模型、专家、路由与损失函数的设计规范 |
 | `docs/02_data_and_training_protocol.md` | 规定数据、训练预算、调参和检查点协议 |
 | `docs/03_evaluation_protocol.md` | 规定指标、统计方法和冗余探针 |
+| `docs/实验记录.md` | 正式实验环境、配置、15 次运行任务和交付产物清单，不包含结果分析 |
 | `docs/代码分工.md` | 列出三名成员的实现代码和测试代码分工 |
 | `docs/decision_log.md` | 记录 Pilot 之后才允许确定的选择 |
 | `docs/选题与环境说明.md` | 保留的早期选题、组件与环境提案 |

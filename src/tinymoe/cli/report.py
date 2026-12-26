@@ -19,7 +19,9 @@ from tinymoe.analysis.postprocess import (
 
 
 def _read_csv(path: Path) -> list[dict[str, Any]]:
-    with path.open(encoding="utf-8", newline="") as handle:
+    # PowerShell 5.1 writes a UTF-8 BOM for Export-Csv -Encoding utf8.
+    # utf-8-sig accepts both BOM and BOM-less UTF-8.
+    with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
 
 
