@@ -1,0 +1,7 @@
+pilot_id,purpose,run_group,seed,steps,learning_rate,micro_batch_size,gradient_accumulation_steps,tokens_per_step,status,train_loss_start,train_loss_end,val_dev_nll,tokens_per_second,peak_allocated_vram_mib,overflow_skipped_steps,selected,notes
+pilot_dense_lr0003,learning_rate_selection,dense,1337,500,0.0003,8,4,8192,completed,10.581278,3.100504,3.446818,42459,2173,0,false,10 extra timing warmup steps; validation on fixed dev subset
+pilot_dense_lr0006,learning_rate_selection,dense,1337,500,0.0006,8,4,8192,completed,10.347996,2.945809,3.293957,42200,2173,0,false,10 extra timing warmup steps; validation on fixed dev subset
+pilot_dense_lr0010,learning_rate_selection,dense,1337,500,0.001,8,4,8192,completed,10.118937,2.944063,3.270845,42165,2173,0,true,10 extra timing warmup steps; validation on fixed dev subset
+pilot_full_lr0003,learning_rate_selection,deepseekmoe_full,1337,500,0.0003,8,4,8192,completed,10.590572,3.137012,3.469178,14534,2716,0,false,10 extra timing warmup steps; validation on fixed dev subset
+pilot_full_lr0006,learning_rate_selection,deepseekmoe_full,1337,500,0.0006,8,4,8192,completed,10.369355,2.929475,3.268490,14434,2717,0,false,10 extra timing warmup steps; validation on fixed dev subset
+pilot_full_lr0010,learning_rate_selection,deepseekmoe_full,1337,500,0.001,8,4,8192,completed,10.156730,2.892172,3.212928,14553,2717,0,true,10 extra timing warmup steps; validation on fixed dev subset

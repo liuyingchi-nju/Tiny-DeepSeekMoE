@@ -4,15 +4,17 @@ from __future__ import annotations
 
 from torch import nn
 
+from tinymoe.core.factory import build_feed_forward
 from tinymoe.contracts import ModelSpec
+from tinymoe.runtime.backbone import TransformerBackbone
 
 
 def build_model(spec: ModelSpec) -> nn.Module:
     """Wire ``core.factory.build_feed_forward`` into the runtime backbone.
 
-    This function is implemented during the shared integration gate, after the
-    three workstreams pass their independent tests.
+    The returned backbone owns the public ``spec`` attribute required by routing
+    analysis and implements the shared ``LanguageModel`` forward contract.
     """
-    # TODO(INT-ASSEMBLY): connect the concrete FFN factory and TransformerBackbone.
-    # TODO(INT-ASSEMBLY): verify the returned model exposes ``LanguageModel``.
-    raise NotImplementedError("TODO(INT-ASSEMBLY): implement build_model")
+    if not isinstance(spec, ModelSpec):
+        raise TypeError("build_model expects a ModelSpec")
+    return TransformerBackbone(spec, build_feed_forward)

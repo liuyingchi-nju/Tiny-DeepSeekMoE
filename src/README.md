@@ -1,6 +1,6 @@
 # 源码接口骨架
 
-此目录提供完整复现代码地图。C 负责的数据流、Tokenizer、语言模型指标、路由统计、屏蔽探针、结果汇总绘图以及 `prepare_data`、`report` 入口已实现；A、B 的模型与训练核心、组装和依赖模型的命令仍为 `NotImplementedError` 和 `TODO`。
+此目录包含完整实现：核心 MoE、Transformer 运行时、数据流、语言模型指标、路由统计、屏蔽探针、结果汇总绘图、模型组装和完整 CLI。锁定环境全量测试 64 项通过，CUDA 冒烟通过，尚未运行 Pilot 或正式实验。
 
 ## 包结构
 
@@ -42,6 +42,7 @@ src/tinymoe/
     probe.py               冗余探针
     report.py              表格与图
     verify_run.py          运行清单与交付核验
+    evaluation_support.py  检查点模型加载、数据校验与结果写入
 ```
 
 三人的实现代码和测试代码分工见 `docs/代码分工.md`。
@@ -54,9 +55,8 @@ src/tinymoe/
 - 冗余探针只能通过 `RoutingIntervention` 调用普通模型前向，不直接读取或修改私有路由器属性。
 - `contracts.py` 是三方唯一共享的 Python 接口。并行阶段不得擅自改变字段含义、形状或默认值。
 - 角色 B 只负责模型运行时，不处理原始语料；角色 C 从数据流到最终图表拥有完整的评测输入链路。
-- `assembly.py`、`cli/main.py`、`cli/smoke_test.py` 和 `cli/verify_run.py` 是集成文件，三方独立开发通过后才进入实现。
-- `tests/data/` 与 `tests/analysis/` 的 13 条测试已全部通过；其余测试仍为声明。
+- 集成文件已实现；锁定环境全量 64 项测试通过。
 
 ## 当前边界
 
-剩余 `TODO(A-...)`、`TODO(B-...)`、`TODO(INT-...)` 和依赖它们的命令仍是未来实现任务。`requirements.txt` 与 `pyproject.toml` 已声明直接依赖范围，但精确版本和匹配的 PyTorch/CUDA 轮子仍须在正式环境验证后锁定。当前没有可训练命令，也没有可以填入结果目录的正式指标。实现须继续服从 `docs/` 中的方法、数据、评测和结论边界。
+`requirements.txt` 与 `pyproject.toml` 已声明直接依赖范围，但精确版本和匹配的 PyTorch/CUDA 轮子仍须在正式环境验证后锁定。当前没有正式实验数据或结果。后续运行须服从 `docs/` 中的方法、数据、评测和结论边界。

@@ -1,6 +1,6 @@
 # 测试目录
 
-`tests/data/` 与 `tests/analysis/` 的 13 条测试已由 C 编写并全部通过。`tests/core/`、`tests/runtime/` 与 `tests/integration/` 仍是未实现声明，由对应负责人补全。进入 Pilot 前至少实现并运行以下测试类别，每个测试应有明确断言，而不只检查程序不报错。
+核心、运行时、数据、分析与集成测试均已实现。2026-12-25 在 D 盘锁定环境（Python 3.11.1、PyTorch 2.5.1+cu121）运行结果为 64 项全部通过，`tinymoe smoke-test --device cuda` 通过。
 
 ## 配置与参数
 

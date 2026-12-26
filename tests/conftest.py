@@ -1,5 +1,5 @@
-"""Shared test fixtures will be added only after interfaces pass review.
+"""Shared pytest configuration.
 
-TODO(TEST): define minimal device, dtype and deterministic tiny configuration
-fixtures without importing concrete implementations from another owner.
+Tests keep their tiny deterministic fixtures local so each module can be run
+without importing another workstream's implementation.
 """
